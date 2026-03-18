@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Friends Forever — '97–'99</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════ THEMES ══════════════ */
+
+/* Default: Dark Gold (landing page theme) */
+:root {
+  --bg: #0d0f14;
+  --surface: #161921;
+  --card: #1e2330;
+  --border: #2a3045;
+  --border2: #232840;
+  --accent: #e8c97d;
+  --accent2: #7b9ee8;
+  --accent3: #7de8a8;
+  --text: #e8eaf0;
+  --muted: #7a8299;
+  --danger: #e87d7d;
+  --radius: 18px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+  --header-bg: rgba(13,15,20,0.92);
+  --glow1: rgba(232,201,125,0.12);
+  --glow2: rgba(123,158,232,0.10);
+  --avatar-mix: rgba(232,201,125,0.15);
+}
+
+/* Ocean Blue */
+[data-theme="ocean"] {
+  --bg: #0a1628;
+  --surface: #0f1e38;
+  --card: #162340;
+  --border: #1e3155;
+  --border2: #1a2c4d;
+  --accent: #38bdf8;
+  --accent2: #7dd3fc;
+  --accent3: #34d399;
+  --text: #e0f2fe;
+  --muted: #64a0c8;
+  --danger: #f87171;
+  --shadow: 0 2px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+  --header-bg: rgba(10,22,40,0.92);
+  --glow1: rgba(56,189,248,0.12);
+  --glow2: rgba(125,211,252,0.08);
+  --avatar-mix: rgba(56,189,248,0.15);
+}
+
+/* Forest Green */
+[data-theme="forest"] {
+  --bg: #0a160e;
+  --surface: #0f1f14;
+  --card: #162a1c;
+  --border: #1f3d28;
+  --border2: #1a3322;
+  --accent: #4ade80;
+  --accent2: #86efac;
+  --accent3: #fbbf24;
+  --text: #dcfce7;
+  --muted: #6aaa7a;
+  --danger: #f87171;
+  --shadow: 0 2px 16px rgba(0,0,0,0.35);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.45);
+  --header-bg: rgba(10,22,14,0.92);
+  --glow1: rgba(74,222,128,0.12);
+  --glow2: rgba(251,191,36,0.08);
+  --avatar-mix: rgba(74,222,128,0.15);
+}
+
+/* Warm Parchment (Light) */
+[data-theme="parchment"] {
+  --bg: #fdf6ee;
+  --surface: #fff9f2;
+  --card: #ffffff;
+  --border: #e8d9c5;
+  --border2: #f0e4d0;
+  --accent: #c4622d;
+  --accent2: #4a7c6f;
+  --accent3: #8b5e3c;
+  --text: #2c1f0e;
+  --muted: #9a7f65;
+  --danger: #c0392b;
+  --shadow: 0 2px 16px rgba(44,31,14,0.08);
+  --shadow-lg: 0 8px 32px rgba(44,31,14,0.14);
+  --header-bg: rgba(253,246,238,0.95);
+  --glow1: rgba(196,98,45,0.10);
+  --glow2: rgba(74,124,111,0.08);
+  --avatar-mix: rgba(196,98,45,0.13);
+}
+
+/* Rose Dusk */
+[data-theme="rose"] {
+  --bg: #18080f;
+  --surface: #220d17;
+  --card: #2d1020;
+  --border: #421529;
+  --border2: #381220;
+  --accent: #f472b6;
+  --accent2: #fb7185;
+  --accent3: #fbbf24;
+  --text: #fce7f3;
+  --muted: #c4788a;
+  --danger: #f87171;
+  --shadow: 0 2px 16px rgba(0,0,0,0.35);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.45);
+  --header-bg: rgba(24,8,15,0.92);
+  --glow1: rgba(244,114,182,0.12);
+  --glow2: rgba(251,113,133,0.08);
+  --avatar-mix: rgba(244,114,182,0.15);
+}
+
+/* Arctic White (Light) */
+[data-theme="arctic"] {
+  --bg: #f0f4f8;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: #d1dbe8;
+  --border2: #e2eaf3;
+  --accent: #3b82f6;
+  --accent2: #6366f1;
+  --accent3: #10b981;
+  --text: #1e293b;
+  --muted: #64748b;
+  --danger: #ef4444;
+  --shadow: 0 2px 16px rgba(30,41,59,0.08);
+  --shadow-lg: 0 8px 32px rgba(30,41,59,0.12);
+  --header-bg: rgba(240,244,248,0.95);
+  --glow1: rgba(59,130,246,0.10);
+  --glow2: rgba(99,102,241,0.08);
+  --avatar-mix: rgba(59,130,246,0.13);
+}
+
+/* ══════════════ BASE STYLES ══════════════ */
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ══════════════ LANDING ══════════════ */
+#landing {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 40px 24px; text-align: center;
+  position: relative; overflow: hidden;
+  background: var(--bg);
+}
+
+#landing::before {
+  content: '';
+  position: absolute; width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--glow1) 0%, transparent 70%);
+  top: -100px; left: 50%; transform: translateX(-50%);
+  pointer-events: none;
+}
+
+#landing::after {
+  content: '';
+  position: absolute; width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--glow2) 0%, transparent 70%);
+  bottom: 50px; right: -50px; pointer-events: none;
+}
+
+.landing-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,201,125,0.12);
+  border: 1px solid rgba(232,201,125,0.3);
+  border-radius: 50px; padding: 6px 16px;
+  font-size: 12px; color: var(--accent);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 28px;
+  animation: fadeUp 0.6s ease both;
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.landing-badge::before { content: '✦'; }
+
+.landing-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 13vw, 88px);
+  font-weight: 900; line-height: 0.95;
+  color: var(--text); margin-bottom: 12px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.landing-title span {
+  display: block; color: var(--accent);
+  font-style: italic; font-weight: 700;
+}
+
+.landing-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(14px, 4vw, 20px);
+  color: var(--muted); font-style: italic;
+  margin-bottom: 48px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.landing-stats {
+  display: flex; gap: 32px; margin-bottom: 52px;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 700; color: var(--accent); line-height: 1;
+}
+.stat-label {
+  font-size: 11px; color: var(--muted); text-transform: uppercase;
+  letter-spacing: 1.5px; margin-top: 4px;
+}
+.landing-divider { width: 1px; height: 40px; background: var(--border); }
+
+.enter-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--accent); color: var(--bg);
+  font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 15px;
+  padding: 16px 36px; border-radius: 50px; border: none; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: fadeUp 0.6s 0.4s ease both; letter-spacing: 0.5px;
+}
+.enter-btn:hover { transform: scale(1.03); box-shadow: 0 8px 32px color-mix(in srgb, var(--accent) 40%, transparent); }
+.enter-btn:active { transform: scale(0.97); }
+.enter-btn svg { width: 18px; height: 18px; }
+
+.landing-year {
+  position: absolute; bottom: 28px;
+  font-size: 11px; color: var(--border);
+  letter-spacing: 3px; text-transform: uppercase;
+}
+
+/* ══════════════ THEME PANEL ══════════════ */
+.theme-btn {
+  position: fixed; bottom: 24px; right: 20px; z-index: 999;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--accent); color: var(--bg);
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-size: 20px;
+}
+.theme-btn:hover { transform: scale(1.1); }
+.theme-btn:active { transform: scale(0.93); }
+
+.theme-panel {
+  position: fixed; bottom: 80px; right: 20px; z-index: 998;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 16px;
+  box-shadow: var(--shadow-lg);
+  display: none; flex-direction: column; gap: 8px;
+  min-width: 180px;
+  animation: panelIn 0.2s ease both;
+}
+.theme-panel.open { display: flex; }
+
+@keyframes panelIn {
+  from { opacity:0; transform: translateY(10px) scale(0.96); }
+  to { opacity:1; transform: translateY(0) scale(1); }
+}
+
+.theme-panel-title {
+  font-size: 10px; color: var(--muted); text-transform: uppercase;
+  letter-spacing: 2px; font-weight: 500; margin-bottom: 4px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+
+.theme-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 10px;
+  cursor: pointer; border: 1px solid transparent;
+  transition: all 0.15s; background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; color: var(--text); width: 100%; text-align: left;
+}
+.theme-option:hover { background: var(--surface); border-color: var(--border); }
+.theme-option.active { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); color: var(--accent); }
+
+.theme-swatch {
+  width: 22px; height: 22px; border-radius: 50%;
+  flex-shrink: 0; border: 2px solid rgba(255,255,255,0.15);
+}
+
+/* ══════════════ DIRECTORY ══════════════ */
+#directory {
+  display: none; min-height: 100vh;
+  flex-direction: column; padding-bottom: 48px;
+}
+#directory.visible { display: flex; }
+
+.dir-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--header-bg);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 20px 14px;
+  transition: background 0.4s;
+}
+
+.dir-header-top {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 14px;
+}
+
+.dir-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--accent); line-height: 1;
+}
+.dir-logo span {
+  display: block; font-family: 'DM Sans', sans-serif;
+  font-style: italic; font-weight: 400;
+  font-size: 14px; color: var(--muted); margin-top: 1px;
+}
+
+.dir-count {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--accent); font-size: 12px; padding: 4px 12px;
+  border-radius: 20px; font-weight: 500;
+}
+
+.search-wrap { position: relative; }
+.search-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); pointer-events: none; width: 16px; height: 16px;
+}
+#searchInput {
+  width: 100%; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 12px;
+  color: var(--text); font-family: 'DM Sans', sans-serif;
+  font-size: 14px; padding: 11px 40px 11px 42px; outline: none;
+  transition: border-color 0.2s;
+}
+#searchInput:focus { border-color: var(--accent); }
+#searchInput::placeholder { color: var(--muted); }
+
+.clear-btn {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: var(--border); border: none; color: var(--muted);
+  width: 20px; height: 20px; border-radius: 50%; cursor: pointer;
+  display: none; align-items: center; justify-content: center; font-size: 11px;
+}
+
+.filter-tabs {
+  display: flex; gap: 8px; padding: 12px 20px 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+.filter-tabs::-webkit-scrollbar { display: none; }
+
+.ftab {
+  flex-shrink: 0; background: var(--surface);
+  border: 1px solid var(--border); color: var(--muted);
+  font-size: 12px; padding: 6px 14px; border-radius: 20px;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 500;
+  transition: all 0.18s; white-space: nowrap;
+}
+.ftab.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.ftab:not(.active):hover { border-color: var(--accent); color: var(--accent); }
+
+.friends-list { padding: 16px 20px; display: flex; flex-direction: column; }
+
+.no-results { text-align: center; padding: 60px 20px; color: var(--muted); }
+.no-results p { font-size: 14px; margin-top: 10px; }
+
+.friend-row-wrap { border-bottom: 1px solid var(--border2); }
+.friend-row-wrap:last-child { border-bottom: none; }
+
+.friend-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 12px; cursor: pointer;
+  border-radius: 12px; margin: 0 -12px;
+  transition: background 0.15s;
+  animation: fadeUp 0.4s ease both;
+}
+.friend-row:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.friend-row.active { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+.friend-avatar {
+  width: 50px; height: 50px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; color: var(--accent);
+  flex-shrink: 0; border: 2px solid transparent;
+  transition: border-color 0.2s; position: relative; overflow: hidden;
+}
+.friend-row.active .friend-avatar { border-color: var(--accent); }
+.friend-avatar::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--avatar-mix);
+}
+.friend-avatar span { position: relative; z-index: 1; }
+
+.friend-info { flex: 1; min-width: 0; }
+.friend-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px; font-weight: 700; color: var(--text);
+  line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.friend-subject {
+  font-size: 11px; color: var(--muted); margin-top: 3px;
+  text-transform: uppercase; letter-spacing: 1.5px;
+}
+
+.friend-row-chevron {
+  color: var(--muted); flex-shrink: 0;
+  transition: transform 0.2s, color 0.2s; width: 16px; height: 16px;
+}
+.friend-row.active .friend-row-chevron { transform: rotate(90deg); color: var(--accent); }
+
+.friend-card-wrap {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
+  margin: 0 -12px;
+}
+.friend-card-wrap.open { max-height: 900px; }
+
+.friend-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  margin: 0 12px 12px; box-shadow: var(--shadow-lg);
+  animation: cardIn 0.35s cubic-bezier(0.4,0,0.2,1) both;
+  position: relative; overflow: hidden;
+}
+.friend-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent2), var(--accent));
+}
+
+@keyframes cardIn {
+  from { opacity:0; transform:translateY(-8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.card-header {
+  display: flex; gap: 14px; align-items: flex-start;
+  margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+
+.card-avatar-big {
+  width: 60px; height: 60px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700;
+  color: var(--accent); flex-shrink: 0; position: relative; overflow: hidden;
+  background: var(--avatar-mix);
+}
+.card-avatar-big span { position: relative; z-index: 1; }
+
+.card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.25;
+}
+.card-profession { font-size: 12px; color: var(--accent2); margin-top: 4px; font-weight: 500; }
+
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag {
+  font-size: 10px; padding: 3px 9px; border-radius: 20px;
+  font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.tag-blood {
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+  color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+}
+.tag-subject {
+  background: color-mix(in srgb, var(--accent2) 12%, transparent);
+  color: var(--accent2);
+  border: 1px solid color-mix(in srgb, var(--accent2) 30%, transparent);
+}
+.tag-married {
+  background: color-mix(in srgb, var(--accent3) 12%, transparent);
+  color: var(--accent3);
+  border: 1px solid color-mix(in srgb, var(--accent3) 30%, transparent);
+}
+
+.card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.card-item {
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border-radius: 10px; padding: 10px 12px;
+  border: 1px solid var(--border);
+}
+.card-item.full { grid-column: 1 / -1; }
+.card-item-label {
+  font-size: 9px; color: var(--muted); text-transform: uppercase;
+  letter-spacing: 1.5px; margin-bottom: 4px;
+}
+.card-item-value { font-size: 13px; color: var(--text); font-weight: 500; line-height: 1.3; word-break: break-word; }
+
+.phone-link {
+  color: var(--accent); text-decoration: none;
+  display: flex; align-items: center; gap: 6px;
+}
+.phone-link svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+.children-display { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.child-icon { font-size: 16px; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.page { transition: opacity 0.3s ease; }
+.page.hiding { opacity:0; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ LANDING ══════════ -->
+<div id="landing" class="page">
+  <div class="landing-badge">Batch of '97–'99</div>
+  <h1 class="landing-title">Friends<br><span>Forever</span></h1>
+  <p class="landing-subtitle">Saidpur Cantonment Public School &amp; College</p>
+
+  <div class="landing-stats">
+    <div class="stat">
+      <div class="stat-num" id="landingCount">30</div>
+      <div class="stat-label">Friends</div>
+    </div>
+    <div class="landing-divider"></div>
+    <div class="stat">
+      <div class="stat-num">26+</div>
+      <div class="stat-label">Cities</div>
+    </div>
+    <div class="landing-divider"></div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Memories</div>
+    </div>
+  </div>
+
+  <button class="enter-btn" onclick="openDirectory()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    View Friends Directory
+  </button>
+
+  <div class="landing-year">Memories Since 1997</div>
+</div>
+
+<!-- ══════════ DIRECTORY ══════════ -->
+<div id="directory" class="page">
+  <div class="dir-header">
+    <div class="dir-header-top">
+      <div class="dir-logo">
+        Friends Forever
+        <span>Batch '97–'99</span>
+      </div>
+      <div class="dir-count" id="countBadge">30 friends</div>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="search" id="searchInput" placeholder="Search name, profession, city…" oninput="handleSearch(this)">
+      <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+    </div>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="ftab active" onclick="filterBy('all',this)">All</button>
+    <button class="ftab" onclick="filterBy('Science',this)">Science</button>
+    <button class="ftab" onclick="filterBy('Commerce',this)">Commerce</button>
+    <button class="ftab" onclick="filterBy('doctor',this)">Doctors</button>
+    <button class="ftab" onclick="filterBy('engineer',this)">Engineers</button>
+    <button class="ftab" onclick="filterBy('military',this)">Military</button>
+    <button class="ftab" onclick="filterBy('teacher',this)">Teachers</button>
+    <button class="ftab" onclick="filterBy('banker',this)">Bankers</button>
+  </div>
+
+  <div class="friends-list" id="friendsList"></div>
+</div>
+
+<!-- ══════════ THEME PANEL ══════════ -->
+<button class="theme-btn" onclick="toggleThemePanel()" title="Change Theme">🎨</button>
+
+<div class="theme-panel" id="themePanel">
+  <div class="theme-panel-title">Choose Theme</div>
+  <button class="theme-option active" data-theme="default" onclick="applyTheme('default',this)">
+    <span class="theme-swatch" style="background:linear-gradient(135deg,#0d0f14,#e8c97d)"></span>
+    Dark Gold
+  </button>
+  <button class="theme-option" data-theme="ocean" onclick="applyTheme('ocean',this)">
+    <span class="theme-swatch" style="background:linear-gradient(135deg,#0a1628,#38bdf8)"></span>
+    Ocean Blue
+  </button>
+  <button class="theme-option" data-theme="forest" onclick="applyTheme('forest',this)">
+    <span class="theme-swatch" style="background:linear-gradient(135deg,#0a160e,#4ade80)"></span>
+    Forest Green
+  </button>
+  <button class="theme-option" data-theme="parchment" onclick="applyTheme('parchment',this)">
+    <span class="theme-swatch" style="background:linear-gradient(135deg,#fdf6ee,#c4622d)"></span>
+    Warm Parchment
+  </button>
+  <button class="theme-option" data-theme="rose" onclick="applyTheme('rose',this)">
+    <span class="theme-swatch" style="background:linear-gradient(135deg,#18080f,#f472b6)"></span>
+    Rose Dusk
+  </button>
+  <button class="theme-option" data-theme="arctic" onclick="applyTheme('arctic',this)">
+    <span class="theme-swatch" style="background:linear-gradient(135deg,#f0f4f8,#3b82f6)"></span>
+    Arctic White
+  </button>
+</div>
+
+<script>
+const friends = [{"Name":"Adnan Feroze","Present Address":"Bashundhara R/A, Dhaka","Permanent Address":"Saidpur, Nilphamari","Profession":"Private Service","Contact - 1":1711506943,"Contact - 2":"01833181127","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":1,"Blood Group":"-"},{"Name":"Md. Mahafuzar Rahman","Present Address":"Badarganj, Rangpur","Permanent Address":"Badarganj, Rangpur","Profession":"Senior Teacher, Saidpur Cantt.","Contact - 1":1718844222,"Contact - 2":"01572170448","Subject":"Science","Married":"Yes","No. of Children (Boy)":0,"No. of Children (Girl)":4,"Blood Group":"A+"},{"Name":"Md. Mahbubur Rahman Chowdhury (Shohag)","Present Address":"Mirpur-12, Dhaka","Permanent Address":"Sonapur, Noakhali","Profession":"Engineer, Chevron Bangladesh","Contact - 1":1730735225,"Contact - 2":"01816670776","Subject":"Science","Married":"Yes","No. of Children (Boy)":2,"No. of Children (Girl)":1,"Blood Group":"O+"},{"Name":"Rabindranath Roy","Present Address":"Adabor, Dhaka","Permanent Address":"Saidpur, Nilphamari","Profession":"Business (IT & Security)","Contact - 1":1705577272,"Contact - 2":"01678398950","Subject":"Science","Married":"Yes","No. of Children (Boy)":2,"No. of Children (Girl)":0,"Blood Group":"A+"},{"Name":"Dr. Darakhshan Anwar (Sumi)","Present Address":"Mohammadpur, Dhaka","Permanent Address":"Saidpur, Nilphamari","Profession":"Gynaecologist","Contact - 1":1611935730,"Contact - 2":"01711935730","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":1,"Blood Group":"B+"},{"Name":"Pradipta Roy","Present Address":"Tejgaon, Dhaka","Permanent Address":"Saidpur, Nilphamari","Profession":"Banker, DBBL","Contact - 1":1712618948,"Contact - 2":"-","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":1,"Blood Group":"B+"},{"Name":"Dr. Md. Farhad","Present Address":"Saidpur, Nilphamari","Permanent Address":"Chirirbandar, Dinajpur","Profession":"Principal Scientific Officer, BWMRI, Dinajpur","Contact - 1":1719666933,"Contact - 2":"-","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":1,"Blood Group":"B+"},{"Name":"Md. Dider Hossain","Present Address":"Railgate Westpara, Jashore","Permanent Address":"Chirirbandar, Dinajpur","Profession":"Banker","Contact - 1":1912206312,"Contact - 2":"01765119764","Subject":"Science","Married":"Yes","No. of Children (Boy)":0,"No. of Children (Girl)":1,"Blood Group":"B+"},{"Name":"Md. Jahangir Alam","Present Address":"Akborshah, Chattogram","Permanent Address":"Saidpur, Nilphamari","Profession":"Engineer","Contact - 1":1714449644,"Contact - 2":"01728737777","Subject":"Science","Married":"Yes","No. of Children (Boy)":0,"No. of Children (Girl)":2,"Blood Group":"B+"},{"Name":"Shantunu (Dipu)","Present Address":"Lalbagh, Dhaka","Permanent Address":"Saidpur, Nilphamari","Profession":"Private Service","Contact - 1":1926662069,"Contact - 2":"01556315698","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":0,"Blood Group":"O+"},{"Name":"Shahana Afroz (Monty)","Present Address":"Mirpur, Dhaka","Permanent Address":"Domar, Nilphamari","Profession":"Assistant Professor (Maths), EUB","Contact - 1":1712831126,"Contact - 2":"01621894004","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":0,"Blood Group":"B+"},{"Name":"Md. Mamunur Rahman Sajal","Present Address":"Mirpur, Dhaka","Permanent Address":"Saidpur, Nilphamari","Profession":"Manager (Compliance), AKH Group","Contact - 1":1712544522,"Contact - 2":"-","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":0,"Blood Group":"A+"},{"Name":"Md. Abdul Momin","Present Address":"Uttara, Dhaka","Permanent Address":"Sadar, Bogura","Profession":"Business","Contact - 1":1755578828,"Contact - 2":"01708132990","Subject":"Science","Married":"Yes","No. of Children (Boy)":2,"No. of Children (Girl)":2,"Blood Group":"B+"},{"Name":"Md. Shazzad Ur Rahman Rupom","Present Address":"Mohammadpur, Dhaka","Permanent Address":"Saidpur, Nilphamari","Profession":"Regional Sales Manager, Akij Group","Contact - 1":1717246929,"Contact - 2":"01707001757","Subject":"Commerce","Married":"Yes","No. of Children (Boy)":2,"No. of Children (Girl)":0,"Blood Group":"A+"},{"Name":"A K M Rayhan Hafiz Aemil","Present Address":"Cantonment, Dhaka","Permanent Address":"Saidpur, Nilphamari","Profession":"Army","Contact - 1":1711312762,"Contact - 2":"-","Subject":"Science","Married":"Yes","No. of Children (Boy)":0,"No. of Children (Girl)":2,"Blood Group":"O+"},{"Name":"Humayoun Aktar","Present Address":"Uttara, Dhaka","Permanent Address":"Saidpur, Nilphamari","Profession":"Executive Engineer","Contact - 1":1778772255,"Contact - 2":"01778772255","Subject":"Science","Married":"Yes","No. of Children (Boy)":2,"No. of Children (Girl)":0,"Blood Group":"B+"},{"Name":"Md. Kamrul Islam Chowdhury","Present Address":"Saidpur, Nilphamari","Permanent Address":"Saidpur, Nilphamari","Profession":"Teacher","Contact - 1":1723111300,"Contact - 2":"01995042942","Subject":"Commerce","Married":"Yes","No. of Children (Boy)":0,"No. of Children (Girl)":2,"Blood Group":"B+"},{"Name":"S M Rabiul Alam (Raj)","Present Address":"Cantonment, Dhaka","Permanent Address":"Saidpur, Nilphamari","Profession":"Military Service","Contact - 1":1816288238,"Contact - 2":"-","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":1,"Blood Group":"B+"},{"Name":"Dr. Md. Faysol Alam Auve","Present Address":"Banani, Rangpur","Permanent Address":"Banani, Rangpur","Profession":"Doctor","Contact - 1":1711207206,"Contact - 2":"01719038333","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":1,"Blood Group":"B+"},{"Name":"Md. Musfiqur Rahman (Milton)","Present Address":"Saidpur, Nilphamari","Permanent Address":"Saidpur, Nilphamari","Profession":"Banking Service","Contact - 1":1833362010,"Contact - 2":"01783562010","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":1,"Blood Group":"A+"},{"Name":"Md. Wasi Azam Palash","Present Address":"Mohammadpur, Dhaka","Permanent Address":"Saidpur, Nilphamari","Profession":"Service Holder","Contact - 1":1787675638,"Contact - 2":"-","Subject":"Commerce","Married":"Yes","No. of Children (Boy)":0,"No. of Children (Girl)":1,"Blood Group":"A+"},{"Name":"Dr. Farhana Israt Jahan Mousumi","Present Address":"Cantonment, Dhaka","Permanent Address":"Birampur, Dinajpur","Profession":"Assistant Professor, Gynae Oncology","Contact - 1":1712945506,"Contact - 2":"-","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":1,"Blood Group":"O+"},{"Name":"Md. Ibrahim Khalil (Titu)","Present Address":"Savar, Dhaka","Permanent Address":"Savar, Dhaka","Profession":"Service Holder","Contact - 1":1728248194,"Contact - 2":"01714163808","Subject":"Commerce","Married":"Yes","No. of Children (Boy)":2,"No. of Children (Girl)":0,"Blood Group":"A+"},{"Name":"Mir Sohrab Ali (Polin)","Present Address":"Chemnitz, Germany","Permanent Address":"Saidpur, Nilphamari","Profession":"Software Engineer","Contact - 1":4917642099958,"Contact - 2":"-","Subject":"Science","Married":"Yes","No. of Children (Boy)":2,"No. of Children (Girl)":0,"Blood Group":"O+"},{"Name":"Md. Rezaul Hoque","Present Address":"Basabo, Dhaka","Permanent Address":"Chirirbandar, Dinajpur","Profession":"Banker, Rupali Bank","Contact - 1":1717756603,"Contact - 2":"-","Subject":"Science","Married":"Yes","No. of Children (Boy)":0,"No. of Children (Girl)":2,"Blood Group":"O+"},{"Name":"Faruque Ahmed","Present Address":"Cantonment, Dhaka","Permanent Address":"Cantonment, Dhaka","Profession":"Business","Contact - 1":1923691198,"Contact - 2":"-","Subject":"Commerce","Married":"No","No. of Children (Boy)":0,"No. of Children (Girl)":0,"Blood Group":"A+"},{"Name":"Farida Yesmin","Present Address":"Mohammadpur, Dhaka","Permanent Address":"Mirpur, Dhaka","Profession":"Entrepreneur","Contact - 1":1712885691,"Contact - 2":"01911561606","Subject":"Commerce","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":0,"Blood Group":"O+"},{"Name":"Md. Moshfek Shah","Present Address":"Mirpur, Dhaka","Permanent Address":"Badarganj, Rangpur","Profession":"Govt. Officer","Contact - 1":1915838199,"Contact - 2":"-","Subject":"Science","Married":"Yes","No. of Children (Boy)":0,"No. of Children (Girl)":2,"Blood Group":"O+"},{"Name":"Md. Moazzem Hossain","Present Address":"Banani, Dhaka","Permanent Address":"Alamnagar, Rangpur","Profession":"Captain, Bangladesh Navy","Contact - 1":1767942501,"Contact - 2":"-","Subject":"Science","Married":"Yes","No. of Children (Boy)":1,"No. of Children (Girl)":1,"Blood Group":"B+"},{"Name":"Md. Deljar Hossain","Present Address":"Malibag, Dhaka","Permanent Address":"Hakimpur, Dinajpur","Profession":"Service Holder","Contact - 1":1764400200,"Contact - 2":"01730405634","Subject":"Commerce","Married":"Yes","No. of Children (Boy)":2,"No. of Children (Girl)":0,"Blood Group":"O+"}];
+
+const seen = new Set();
+const uniqueFriends = friends.filter(f=>{ if(seen.has(f.Name)) return false; seen.add(f.Name); return true; });
+
+document.getElementById('landingCount').textContent = uniqueFriends.length;
+document.getElementById('countBadge').textContent = uniqueFriends.length + ' friends';
+
+function getInitials(n){ return n.replace(/\(.*?\)/g,'').trim().split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+function formatPhone(num){
+  if(!num||num==='-') return null;
+  const s=String(num).trim();
+  if(s==='-') return null;
+  if(s.startsWith('0')||s.startsWith('+')) return s;
+  return '0'+s;
+}
+
+let activeIdx=null, currentFilter='all', currentSearch='';
+
+function matchesFilter(f,filter){
+  if(filter==='all') return true;
+  if(filter==='Science') return f.Subject==='Science';
+  if(filter==='Commerce') return f.Subject==='Commerce';
+  const p=(f.Profession||'').toLowerCase();
+  if(filter==='doctor') return p.includes('doctor')||p.includes('physician')||p.includes('gynaecologist')||p.includes('gynae')||f.Name.toLowerCase().startsWith('dr.');
+  if(filter==='engineer') return p.includes('engineer');
+  if(filter==='military') return p.includes('army')||p.includes('military')||p.includes('navy')||p.includes('captain')||p.includes('canpain');
+  if(filter==='teacher') return p.includes('teacher')||p.includes('professor');
+  if(filter==='banker') return p.includes('bank');
+  return true;
+}
+function matchesSearch(f,q){
+  if(!q) return true;
+  const s=q.toLowerCase();
+  return [f.Name,f.Profession,f['Present Address'],f['Permanent Address'],f.Subject].some(v=>v&&String(v).toLowerCase().includes(s));
+}
+
+const phoneIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4a2 2 0 0 1 1.995-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.12 6.12l1.87-1.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+
+function buildRow(f,i){
+  const ph=formatPhone(f['Contact - 1']);
+  const ph2=formatPhone(f['Contact - 2']);
+  const boys=f['No. of Children (Boy)']||0;
+  const girls=f['No. of Children (Girl)']||0;
+  const totalKids=boys+girls;
+  return `
+  <div class="friend-row-wrap">
+    <div class="friend-row" id="row-${i}" onclick="toggleCard(${i})" style="animation-delay:${i*0.035}s">
+      <div class="friend-avatar"><span>${getInitials(f.Name)}</span></div>
+      <div class="friend-info">
+        <div class="friend-name">${f.Name}</div>
+        <div class="friend-subject">${f.Subject} · ${f['Present Address'].split(',').pop().trim()}</div>
+      </div>
+      <svg class="friend-row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9,18 15,12 9,6"/></svg>
+    </div>
+    <div class="friend-card-wrap" id="card-${i}">
+      <div class="friend-card">
+        <div class="card-header">
+          <div class="card-avatar-big"><span>${getInitials(f.Name)}</span></div>
+          <div style="flex:1;min-width:0">
+            <div class="card-name">${f.Name}</div>
+            <div class="card-profession">${f.Profession}</div>
+            <div class="card-tags">
+              <span class="tag tag-subject">${f.Subject}</span>
+              ${f['Blood Group']&&f['Blood Group']!=='-'?`<span class="tag tag-blood">🩸 ${f['Blood Group']}</span>`:''}
+              <span class="tag tag-married">${f.Married&&f.Married.trim()==='Yes'?'Married':'Single'}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="card-item full"><div class="card-item-label">📍 Present Address</div><div class="card-item-value">${f['Present Address']}</div></div>
+          <div class="card-item full"><div class="card-item-label">🏠 Permanent Address</div><div class="card-item-value">${f['Permanent Address']}</div></div>
+          ${ph?`<div class="card-item"><div class="card-item-label">📞 Primary</div><div class="card-item-value"><a href="tel:+88${ph}" class="phone-link">${phoneIcon}${ph}</a></div></div>`:`<div class="card-item"><div class="card-item-label">📞 Primary</div><div class="card-item-value" style="color:var(--muted)">—</div></div>`}
+          ${ph2?`<div class="card-item"><div class="card-item-label">📞 Secondary</div><div class="card-item-value"><a href="tel:+88${ph2}" class="phone-link">${phoneIcon}${ph2}</a></div></div>`:''}
+          ${totalKids>0?`<div class="card-item"><div class="card-item-label">👨‍👩‍👧‍👦 Children (${totalKids})</div><div class="card-item-value"><div class="children-display">${Array(boys).fill('<span class="child-icon">👦</span>').join('')}${Array(girls).fill('<span class="child-icon">👧</span>').join('')}</div></div></div>`:''}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderList(){
+  const list=document.getElementById('friendsList');
+  const filtered=uniqueFriends.filter(f=>matchesFilter(f,currentFilter)&&matchesSearch(f,currentSearch));
+  document.getElementById('countBadge').textContent=filtered.length+' friend'+(filtered.length!==1?'s':'');
+  if(!filtered.length){
+    list.innerHTML=`<div class="no-results"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><p>No friends found</p></div>`;
+    return;
+  }
+  list.innerHTML=filtered.map((f,i)=>buildRow(f,i)).join('');
+}
+
+function toggleCard(i){
+  const card=document.getElementById('card-'+i);
+  const row=document.getElementById('row-'+i);
+  if(!card||!row) return;
+  if(activeIdx!==null&&activeIdx!==i){
+    const pc=document.getElementById('card-'+activeIdx);
+    const pr=document.getElementById('row-'+activeIdx);
+    if(pc) pc.classList.remove('open');
+    if(pr) pr.classList.remove('active');
+  }
+  const isOpen=card.classList.contains('open');
+  card.classList.toggle('open',!isOpen);
+  row.classList.toggle('active',!isOpen);
+  activeIdx=isOpen?null:i;
+  if(!isOpen) setTimeout(()=>row.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+}
+
+function handleSearch(input){
+  currentSearch=input.value;
+  document.getElementById('clearBtn').style.display=input.value?'flex':'none';
+  activeIdx=null; renderList();
+}
+function clearSearch(){
+  document.getElementById('searchInput').value='';
+  document.getElementById('clearBtn').style.display='none';
+  currentSearch=''; activeIdx=null; renderList();
+}
+function filterBy(type,btn){
+  currentFilter=type;
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  activeIdx=null; renderList();
+}
+function openDirectory(){
+  const landing=document.getElementById('landing');
+  const dir=document.getElementById('directory');
+  landing.classList.add('hiding');
+  setTimeout(()=>{ landing.style.display='none'; dir.classList.add('visible'); renderList(); },300);
+}
+
+// Theme
+function toggleThemePanel(){
+  document.getElementById('themePanel').classList.toggle('open');
+}
+function applyTheme(theme, btn){
+  document.documentElement.setAttribute('data-theme', theme==='default'?'':theme);
+  document.querySelectorAll('.theme-option').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('themePanel').classList.remove('open');
+}
+// Close panel on outside click
+document.addEventListener('click', e=>{
+  const panel=document.getElementById('themePanel');
+  const btn=document.querySelector('.theme-btn');
+  if(panel.classList.contains('open') && !panel.contains(e.target) && !btn.contains(e.target)){
+    panel.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
